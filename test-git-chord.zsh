@@ -195,13 +195,6 @@ test_single_char_add() {
   assert_eq "git add ." "${CAPTURED_COMMANDS[1]}" "Should run git add ."
 }
 
-test_single_char_status() {
-  CAPTURED_COMMANDS=()
-  g s
-  assert_eq 1 ${#CAPTURED_COMMANDS[@]} "Should capture one command" && \
-  assert_eq "git status" "${CAPTURED_COMMANDS[1]}" "Should run git status"
-}
-
 test_single_char_fetch() {
   CAPTURED_COMMANDS=()
   g f
@@ -239,14 +232,14 @@ test_single_char_log() {
 
 test_single_char_stash() {
   CAPTURED_COMMANDS=()
-  g h
+  g s
   assert_eq 1 ${#CAPTURED_COMMANDS[@]} "Should capture one command" && \
   assert_eq "git stash" "${CAPTURED_COMMANDS[1]}" "Should run git stash"
 }
 
 test_single_char_stash_pop() {
   CAPTURED_COMMANDS=()
-  g H
+  g S
   assert_eq 1 ${#CAPTURED_COMMANDS[@]} "Should capture one command" && \
   assert_eq "git stash pop" "${CAPTURED_COMMANDS[1]}" "Should run git stash pop"
 }
@@ -367,7 +360,7 @@ test_checkout_pull_chain() {
 
 test_stash_checkout_pull_pop_chain() {
   CAPTURED_COMMANDS=()
-  g hxFH
+  g sxFS
   assert_eq 4 ${#CAPTURED_COMMANDS[@]} "Should capture four commands" && \
   assert_eq "git stash" "${CAPTURED_COMMANDS[1]}" "First should be stash" && \
   assert_eq "git checkout main" "${CAPTURED_COMMANDS[2]}" "Second should be checkout" && \
@@ -419,14 +412,14 @@ test_multi_char_rebase_continue() {
 
 test_multi_char_stash_apply() {
   CAPTURED_COMMANDS=()
-  g ha
+  g sa
   assert_eq 1 ${#CAPTURED_COMMANDS[@]} "Should capture one command" && \
   assert_eq "git stash apply" "${CAPTURED_COMMANDS[1]}" "Should run stash apply"
 }
 
 test_multi_char_stash_list() {
   CAPTURED_COMMANDS=()
-  g hl
+  g sl
   assert_eq 1 ${#CAPTURED_COMMANDS[@]} "Should capture one command" && \
   assert_eq "git stash list" "${CAPTURED_COMMANDS[1]}" "Should run stash list"
 }
@@ -550,13 +543,6 @@ test_uncommit() {
   assert_eq "git reset HEAD^ --soft" "${CAPTURED_COMMANDS[1]}" "Should soft reset"
 }
 
-test_diff_staged() {
-  CAPTURED_COMMANDS=()
-  g S
-  assert_eq 1 ${#CAPTURED_COMMANDS[@]} "Should capture one command" && \
-  assert_eq "git diff --staged" "${CAPTURED_COMMANDS[1]}" "Should show staged diff"
-}
-
 # =============================================================================
 # Test Runner
 # =============================================================================
@@ -569,7 +555,6 @@ echo ""
 echo "Basic Commands:"
 run_test "Empty chord runs status" test_empty_chord_runs_status
 run_test "Single char: add" test_single_char_add
-run_test "Single char: status" test_single_char_status
 run_test "Single char: fetch" test_single_char_fetch
 run_test "Single char: pull" test_single_char_pull
 run_test "Single char: push" test_single_char_push
@@ -632,7 +617,6 @@ run_test "Branch list with no arg" test_branch_list_no_arg
 run_test "Amend no edit" test_amend_no_edit
 run_test "Add + amend chain" test_add_amend_chain
 run_test "Uncommit" test_uncommit
-run_test "Diff staged" test_diff_staged
 
 echo ""
 echo "================================"

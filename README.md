@@ -53,7 +53,7 @@ Or just copy `git-chord.zsh` anywhere and source it.
 
 | Key | Command | Key | Command |
 |-----|---------|-----|---------|
-| `a` | `git add .` | `s` | `git status` |
+| `a` | `git add .` | `s` | `git stash` |
 | `c` | `git commit -m "<msg>"` | `p` | `git push` |
 | `P` | `git push --force` | `f` | `git fetch` |
 | `F` | `git pull` | `l` | `git log --oneline` |
@@ -62,8 +62,7 @@ Or just copy `git-chord.zsh` anywhere and source it.
 | `d` | `git branch -D <branch>` | `b` | `git branch` |
 | `m` | `git merge <branch>` | `r` | `git rebase [main]` |
 | `e` | `git commit --amend` | `E` | `git commit --amend --no-edit` |
-| `h` | `git stash` | `H` | `git stash pop` |
-| `S` | `git diff --staged` | | |
+| `S` | `git stash pop` | | |
 
 ### Multi-char Commands
 
@@ -74,10 +73,10 @@ Or just copy `git-chord.zsh` anywhere and source it.
 | `ra` | `git rebase --abort` |
 | `rc` | `git rebase --continue` |
 | `rs` | `git rebase --skip` |
-| `ha` | `git stash apply` |
-| `hl` | `git stash list` |
-| `hp` | `git stash pop` |
-| `hd` | `git stash drop` |
+| `sa` | `git stash apply` |
+| `sl` | `git stash list` |
+| `sp` | `git stash pop` |
+| `sd` | `git stash drop` |
 
 ### Macros
 
@@ -146,9 +145,9 @@ g R                              # sync-rebase from main
 g P                              # force push (after rebase)
 
 # Stash & switch
-g h                              # stash
+g s                              # stash
 g xF                             # main, pull
-g x"feature"H                    # back, unstash
+g x"feature"S                    # back, unstash
 
 # Oops, bad commit
 g u                              # uncommit
@@ -168,11 +167,10 @@ g W                              # push, back to main
 | `x` | "check" (as in checkout)     |
 | `n` | "new" branch                 |
 | `u` | "uncommit"                   |
-| `h` | "hold" (stash)               |
-| `H` | "unHold" (pop)               |
+| `s` | "stash"                      |
+| `S` | "stash pop"                  |
 | `e` | "edit" commit                |
 | `E` | "Edit silently"              |
-| `S` | "power Status" (staged diff) |
 | `R` | "sync Rebase"                |
 | `M` | "sync Merge"                 |
 | `W` | "Wrap up"                    |
@@ -195,7 +193,7 @@ GIT_CHORD_CMDS[w]="1:git worktree add {}"
 GIT_CHORD_MULTI[df]="git diff --name-only"
 
 # Add a macro
-GIT_CHORD_MACROS[Q]="h:x:F:x {branch}:H"  # stash, sync, unstash
+GIT_CHORD_MACROS[Q]="s:x:F:x {branch}:S"  # stash, sync, unstash
 ```
 
 ## Help

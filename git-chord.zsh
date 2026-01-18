@@ -15,7 +15,7 @@ typeset -A GIT_CHORD_CMDS
 GIT_CHORD_CMDS=(
   # Basic operations
   [a]="0:git add ."
-  [s]="0:git status"
+  [s]="0:git stash"
   [f]="0:git fetch"
   [F]="0:git pull"
   [l]="0:git log --oneline -20"
@@ -39,12 +39,8 @@ GIT_CHORD_CMDS=(
   # Rebase operations
   [r]="2:git rebase {}::main"          # r = "rebase" (default: main)
   
-  # Stash operations (h = "hold")
-  [h]="0:git stash"
-  [H]="0:git stash pop"                # H = "unhold" (uppercase)
-  
-  # Diff
-  [S]="0:git diff --staged"            # S = "power Show" (staged diff)
+  # Stash operations (s = "stash")
+  [S]="0:git stash pop"                # S = "stash pop" (uppercase)
 )
 
 # Multi-character commands (parsed before single-char)
@@ -55,10 +51,10 @@ GIT_CHORD_MULTI=(
   [ra]="git rebase --abort"
   [rc]="git rebase --continue"
   [rs]="git rebase --skip"
-  [ha]="git stash apply"
-  [hl]="git stash list"
-  [hp]="git stash pop"
-  [hd]="git stash drop"
+  [sa]="git stash apply"
+  [sl]="git stash list"
+  [sp]="git stash pop"
+  [sd]="git stash drop"
 )
 
 # Macro commands - use {branch} for the branch captured at chord start
@@ -266,11 +262,10 @@ alias gpf='g pf'
 alias gpu='g pu'
 alias gd='g d'
 alias gb='g b'
-alias gh='g h'
-alias gha='g ha'
-alias ghl='g hl'
-alias ghp='g hp'
-alias ghd='g hd'
+alias gsa='g sa'
+alias gsl='g sl'
+alias gsp='g sp'
+alias gsd='g sd'
 alias gm='g m'
 alias ge='g e'
 alias gE='g E'
@@ -308,17 +303,15 @@ COMMANDS
   
   r   rebase [branch]          (default: main)
   
-  h   stash                    (hold)
-  H   stash pop                (unHold)
-  
-  S   diff --staged            (power Show)
+  s   stash
+  S   stash pop
 
 MULTI-CHAR
   pf  push --force             pu  push -u origin HEAD
   ra  rebase --abort           rc  rebase --continue
   rs  rebase --skip
-  ha  stash apply              hl  stash list
-  hp  stash pop                hd  stash drop
+  sa  stash apply              sl  stash list
+  sp  stash pop                sd  stash drop
 
 MACROS (capture current branch)
   R   Sync-Rebase: x → F → x {branch} → r
@@ -331,7 +324,7 @@ EXAMPLES
   g x                          checkout main
   g xF                         checkout main, pull
   g n"feature"ac"WIP"          new branch, add, commit
-  g hxFH                       stash, checkout main, pull, pop
+  g sxFS                       stash, checkout main, pull, pop
   g ac"Done"R                  commit, sync-rebase from main
   g aE                         add, amend (no edit)
 
