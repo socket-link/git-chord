@@ -205,7 +205,7 @@ ghelp
 ## License
 
 ```
-Copyright 2026 Miley Chandonnet, Stedfast Softworks LLC
+Copyright 2026 Stedfast Cognition, PBC
 
 Licensed under the Apache License, Version 2.0 (the "License");
 you may not use this file except in compliance with the License.
